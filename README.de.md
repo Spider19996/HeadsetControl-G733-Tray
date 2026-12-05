@@ -92,7 +92,7 @@ Die meisten Optionen stehen im Einstellungsdialog. Die Datei `~/.config/g733-tra
 
 Jede Schwelle meldet sich pro Entladevorgang einmal und wird wieder scharf, wenn das Headset lädt oder der Stand wieder darüber liegt. Liegt der Stand direkt unter beiden Schwellen, kommt nur die kritische Meldung.
 
-**Voll geladen** ist eine Schätzung über die Spannung, weil der Prozentwert beim Laden nichts taugt: Steigt sie über 10 Minuten um höchstens 5 mV und liegt über 4100 mV, kommt einmal pro Ladevorgang die Meldung. Diese Grenzen sind Erfahrungswerte und noch nicht über einen vollständigen Ladevorgang validiert.
+**Voll geladen** ist eine Schätzung über die Spannung, weil der Prozentwert beim Laden nichts taugt: Steigt sie über 10 Minuten um höchstens 5 mV und liegt über 4220 mV, kommt einmal pro Ladevorgang die Meldung. Diese Grenzen sind Erfahrungswerte und noch nicht über einen vollständigen Ladevorgang validiert.
 
 Die Meldungen gehen über `notify-send` an den Plasma-Benachrichtigungsdienst (nur so lässt sich die Dringlichkeit setzen). Fehlt es, wird `QSystemTrayIcon.showMessage` benutzt.
 

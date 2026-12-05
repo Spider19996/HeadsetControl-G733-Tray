@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from g733_tray import __version__
+from g733_tray import __version__, battery
 from g733_tray.about import headsetcontrol_too_old, install_kind, parse_version
 from g733_tray.app import format_duration, lock_path
 from g733_tray.alerts import CRITICAL, WARNING, FullChargeDetector, LowBatteryAlerts
@@ -80,11 +80,38 @@ class FullCharge(unittest.TestCase):
         d = FullChargeDetector()
         self.assertNotIn(True, self.feed(d, [(t, 3900) for t in range(0, 1300, 60)]))
 
+    def test_default_ignores_slow_mid_charge_plateau(self):
+        # the charging voltage rises only slowly around 4140-4160 mV (~25-35 %)
+        d = FullChargeDetector()
+        self.assertNotIn(True, self.feed(d, [(t, 4150 + t // 300) for t in range(0, 1300, 60)]))
+
+    def test_default_reports_end_of_charge(self):
+        d = FullChargeDetector()
+        self.assertIn(True, self.feed(d, [(t, 4236) for t in range(0, 1300, 60)]))
+
     def test_reset_when_not_charging(self):
         d = FullChargeDetector()
-        self.feed(d, [(t, 4150) for t in range(0, 700, 60)])
-        self.assertFalse(d.update(700, 4150, False))
-        self.assertFalse(d.update(760, 4150, True))  # new charge, window empty
+        self.feed(d, [(t, 4236) for t in range(0, 700, 60)])
+        self.assertFalse(d.update(700, 4236, False))
+        self.assertFalse(d.update(760, 4236, True))  # new charge, window empty
+
+
+class BatteryModel(unittest.TestCase):
+    def test_levels_follow_curve(self):
+        self.assertEqual(battery.level_from_voltage(4200), 100)
+        self.assertEqual(battery.level_from_voltage(4175), 100)
+        self.assertEqual(battery.level_from_voltage(4078), 89)
+        self.assertEqual(battery.level_from_voltage(3800), 45)
+        self.assertEqual(battery.level_from_voltage(3300), 0)
+        self.assertIsNone(battery.level_from_voltage(None))
+
+    def test_level_falls_with_voltage(self):
+        levels = [battery.level_from_voltage(mv) for mv in range(4200, 3300, -5)]
+        self.assertEqual(levels, sorted(levels, reverse=True))
+
+    def test_light_shortens_runtime(self):
+        self.assertGreater(battery.minutes_left(4000, False), battery.minutes_left(4000, True))
+        self.assertIsNone(battery.minutes_left(None, True))
 
 
 class AboutTest(unittest.TestCase):

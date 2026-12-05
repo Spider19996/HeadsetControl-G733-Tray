@@ -39,7 +39,9 @@ class FullChargeDetector:
     Reports once per charge.
     """
 
-    def __init__(self, window_s=600, max_rise_mv=5, min_mv=4100):
+    # min_mv: at the end of a charge the voltage settles flat at about 4235 mV; lower down it can
+    # rise just as slowly (4140-4160 mV, roughly 25-35 %).
+    def __init__(self, window_s=600, max_rise_mv=5, min_mv=4220):
         self.window_s = window_s
         self.max_rise_mv = max_rise_mv
         self.min_mv = min_mv

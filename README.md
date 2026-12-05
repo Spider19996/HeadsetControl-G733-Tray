@@ -92,7 +92,7 @@ Most options are in the settings dialog. The file `~/.config/g733-tray/config.js
 
 Each threshold fires once per discharge and re-arms when the headset charges or the level rises above it again. If the level is already below both thresholds, only the critical notification appears.
 
-**Fully charged** is an estimate from the voltage, because the percentage is useless while charging: if the voltage rises by at most 5 mV over 10 minutes and is above 4100 mV, the notification appears once per charge. These limits are rules of thumb and not yet validated over a complete charge.
+**Fully charged** is an estimate from the voltage, because the percentage is useless while charging: if the voltage rises by at most 5 mV over 10 minutes and is above 4220 mV, the notification appears once per charge. These limits are rules of thumb and not yet validated over a complete charge.
 
 Notifications go through `notify-send` to the Plasma notification service (the only way to set the urgency). Without it, `QSystemTrayIcon.showMessage` is used.
 

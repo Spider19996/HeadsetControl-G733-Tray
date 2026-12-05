@@ -11,7 +11,7 @@ from PyQt6.QtCore import PYQT_VERSION_STR, QT_VERSION_STR, QFileSystemWatcher, Q
 from PyQt6.QtGui import QAction, QActionGroup, QIcon
 from PyQt6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-from . import __version__, autostart, logsetup
+from . import __version__, autostart, battery, logsetup
 from .about import MIN_HEADSETCONTROL, headsetcontrol_too_old, install_kind
 from .alerts import CRITICAL, WARNING, FullChargeDetector, LowBatteryAlerts
 from .config import Config
@@ -311,6 +311,12 @@ class TrayApp(QObject):
             self.level_before_charge = None
         self.level, self.charging = status.level, status.charging
         self.time_to_empty_min = status.time_to_empty_min
+        if status.voltage_mv and not status.charging:
+            # own discharge curve instead of headsetcontrol's estimate (see battery.py)
+            self.level = battery.level_from_voltage(status.voltage_mv)
+            self.time_to_empty_min = battery.minutes_left(status.voltage_mv, self.config["light"])
+            log.debug("%s mV -> %s %% (headsetcontrol: %s %%), %s min left",
+                      status.voltage_mv, self.level, status.level, self.time_to_empty_min)
         if self.config["notifications"]:
             self._alert(self.alerts.update(self.level, self.charging))
         else:
