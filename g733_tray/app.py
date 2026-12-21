@@ -123,18 +123,20 @@ class TrayApp(QObject):
         self.status_action = menu.addAction(NAME, self._refresh_status)
         menu.addSeparator()
         self.light_action = self._checkable(menu, tr("menu.light"), self.config["light"], self._toggle_light)
+        self.light_action.setIcon(self._icon("lightbulb", "games-hint", "dialog-information"))
         self._build_sidetone_menu(menu)
         self.keep_awake_action = self._checkable(menu, tr("menu.keep_awake"), self.config["keep_awake"],
                                                  self._toggle_keep_awake)
+        self.keep_awake_action.setIcon(self._icon("media-playback-start", "preferences-system-power-management"))
         menu.addSeparator()
-        menu.addAction(tr("menu.settings"), self._open_settings)
+        menu.addAction(self._icon("configure", "preferences-system"), tr("menu.settings"), self._open_settings)
         menu.addSeparator()
-        menu.addAction(tr("menu.quit"), QApplication.quit)
+        menu.addAction(self._icon("application-exit", "window-close"), tr("menu.quit"), QApplication.quit)
         self.menu = menu  # keep a reference, the tray does not own the menu
         self.tray.setContextMenu(menu)
 
     def _build_sidetone_menu(self, menu):
-        sub = menu.addMenu(tr("menu.sidetone"))
+        sub = menu.addMenu(self._icon("audio-input-microphone", "microphone-sensitivity-high"), tr("menu.sidetone"))
         self.sidetone_group = QActionGroup(sub)
         self.sidetone_group.setExclusive(True)
         for label, value in SIDETONE_PRESETS:
@@ -145,6 +147,14 @@ class TrayApp(QObject):
             self.sidetone_group.addAction(action)
             action.triggered.connect(lambda _checked, v=value: self._set_sidetone(v))
         self.sidetone_menu = sub
+
+    @staticmethod
+    def _icon(*names):
+        """First theme icon that exists (names differ between icon themes); empty icon otherwise."""
+        for name in names:
+            if QIcon.hasThemeIcon(name):
+                return QIcon.fromTheme(name)
+        return QIcon()
 
     @staticmethod
     def _checkable(menu, text, checked, slot):
