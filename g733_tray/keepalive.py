@@ -2,7 +2,7 @@
 
 Every CHECK_INTERVAL_S the actual signal level of the headset sink is measured (`parec` on its monitor): an open but
 silent stream (e.g. a call nobody speaks in) does not count as audio. If there was no signal for idle_min minutes,
-a short, practically inaudible tone is played.
+a short, quiet tone is played.
 """
 import array
 import logging
@@ -22,7 +22,7 @@ DEFAULT_IDLE_MIN = 7     # must stay below the ~10 min after which the headset s
 SAMPLE_MS = 600          # length of the level measurement
 PEAK_THRESHOLD = 40      # of 32767; anything above is real audio
 TIMEOUT_MS = 5000
-TONE_HZ = 19000          # at the edge of human hearing; if the headset ignores it, try an audible one (e.g. 440)
+TONE_HZ = 440            # an inaudible tone (19 kHz) did not count as activity for the G733
 SINK_HINTS = ("g733",)    # lower-case parts of the sink name; the device name from the config is added
 
 
@@ -35,8 +35,8 @@ def find_headset_sink(output, hints=SINK_HINTS):
     return None
 
 
-def make_tone(path, freq=TONE_HZ, seconds=2.0, volume=0.2, rate=48000):
-    """Writes a short, practically inaudible sine tone with fade in/out (no clicks)."""
+def make_tone(path, freq=TONE_HZ, seconds=3.0, volume=0.15, rate=48000):
+    """Writes a short, quiet sine tone with fade in/out (no clicks)."""
     count = int(rate * seconds)
     fade = int(rate * 0.2)
     frames = bytearray()
