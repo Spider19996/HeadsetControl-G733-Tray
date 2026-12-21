@@ -24,7 +24,7 @@ DEFAULT_IDLE_MIN = 7     # must stay below the ~10 min after which the headset s
 SAMPLE_MS = 600          # length of the level measurement
 PEAK_THRESHOLD = 40      # of 32767; anything above is real audio
 TIMEOUT_MS = 5000
-TONE_HZ = 20             # lower edge of human hearing; 19 kHz was ignored by the G733 in a first test
+TONE_HZ = 17500          # hardly audible; 19 kHz was ignored by the G733 in a first test
 SINK_HINTS = ("g733",)    # lower-case parts of the sink name; the device name from the config is added
 
 
