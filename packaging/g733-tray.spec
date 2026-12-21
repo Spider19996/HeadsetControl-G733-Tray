@@ -1,6 +1,6 @@
 # RPM for Fedora and openSUSE. Build with packaging/build-rpm.sh
 Name:           g733-tray
-Version:        1.3.0
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Tray application for the Logitech G733 (battery level, light)
 # Translations of Summary and description (AI-generated, not reviewed by native speakers)
@@ -108,6 +108,9 @@ udevadm control --reload-rules >/dev/null 2>&1 || :
 %{_prefix}/lib/udev/rules.d/70-g733-tray.rules
 
 %changelog
+* Mon Dec 21 2026 Spider19996 <spider19996@users.noreply.github.com> - 1.4.0-1
+- New setting: show a headset symbol in the tray instead of the battery percentage
+
 * Mon Dec 21 2026 Spider19996 <spider19996@users.noreply.github.com> - 1.3.0-1
 - New menu option "Keep awake": plays a nearly inaudible tone after a configurable time of silence so the headset does not switch itself off (interval in Settings > Advanced)
 
