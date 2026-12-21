@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Color del texto de la batería (crítico):',
     'settings.text_color_warning': 'Color del texto de la batería (bajo):',
     'settings.title': 'G733 Tray - Ajustes',
+    'settings.tone_test': 'Probar tono',
+    'settings.tone_test_failed': 'No se encontró el auricular',
     'settings.warn_at': 'Avisar a:',
     'sidetone.high': 'Alto',
     'sidetone.low': 'Bajo',

@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Kolor tekstu poziomu baterii (krytyczny):',
     'settings.text_color_warning': 'Kolor tekstu poziomu baterii (niski):',
     'settings.title': 'G733 Tray - Ustawienia',
+    'settings.tone_test': 'Testuj dźwięk',
+    'settings.tone_test_failed': 'Nie znaleziono słuchawek',
     'settings.warn_at': 'Ostrzegaj przy:',
     'sidetone.high': 'Wysoki',
     'sidetone.low': 'Niski',

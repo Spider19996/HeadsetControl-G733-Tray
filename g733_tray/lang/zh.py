@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': '电量文字颜色（严重）：',
     'settings.text_color_warning': '电量文字颜色（偏低）：',
     'settings.title': 'G733 Tray - 设置',
+    'settings.tone_test': '测试提示音',
+    'settings.tone_test_failed': '未找到耳机',
     'settings.warn_at': '提醒电量：',
     'sidetone.high': '高',
     'sidetone.low': '低',

@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Couleur du texte de la batterie (critique) :',
     'settings.text_color_warning': 'Couleur du texte de la batterie (faible) :',
     'settings.title': 'G733 Tray - Paramètres',
+    'settings.tone_test': 'Tester le son',
+    'settings.tone_test_failed': 'Casque introuvable',
     'settings.warn_at': 'Avertir à :',
     'sidetone.high': 'Élevé',
     'sidetone.low': 'Faible',

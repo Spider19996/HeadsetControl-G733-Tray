@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'バッテリー表示の文字色（危険）：',
     'settings.text_color_warning': 'バッテリー表示の文字色（低下）：',
     'settings.title': 'G733 Tray - 設定',
+    'settings.tone_test': 'トーンをテスト',
+    'settings.tone_test_failed': 'ヘッドセットが見つかりません',
     'settings.warn_at': '警告レベル:',
     'sidetone.high': '高',
     'sidetone.low': '低',

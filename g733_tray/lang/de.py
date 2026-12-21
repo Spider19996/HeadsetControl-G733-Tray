@@ -85,6 +85,8 @@ STRINGS = {
     'settings.text_color_critical': 'Textfarbe der Akkuanzeige (kritisch):',
     'settings.text_color_warning': 'Textfarbe der Akkuanzeige (niedrig):',
     'settings.title': 'G733 Tray - Einstellungen',
+    'settings.tone_test': 'Ton testen',
+    'settings.tone_test_failed': 'Kein Headset gefunden',
     'settings.warn_at': 'Warnung ab:',
     'sidetone.high': 'Hoch',
     'sidetone.low': 'Niedrig',

@@ -12,6 +12,7 @@ from .about import (GITHUB_URL, LICENSE, MIN_HEADSETCONTROL, headsetcontrol_too_
                     install_kind)
 from .config import DEFAULTS
 from .devices import detect_devices
+from .keepalive import play_test
 from .i18n import AUTO, LANGUAGES, N_, tr
 
 TEXT_COLORS = (("text_color", N_("settings.text_color")), ("text_color_warning", N_("settings.text_color_warning")),
@@ -86,6 +87,9 @@ class SettingsDialog(QDialog):
         form.addRow(tr("settings.keep_awake_hz"), self.keep_awake_hz)
         form.addRow(tr("settings.keep_awake_volume"), self.keep_awake_volume)
         form.addRow(tr("settings.keep_awake_seconds"), self.keep_awake_seconds)
+        self.tone_test = QPushButton(tr("settings.tone_test"))
+        self.tone_test.clicked.connect(self._test_tone)
+        form.addRow(self.tone_test)
         form.addRow(tr("settings.relight_delay"), self.relight)
 
         # --- Device
@@ -368,6 +372,12 @@ class SettingsDialog(QDialog):
         box.setSuffix(suffix)
         box.setMinimumWidth(110)  # uniform field width on all tabs
         return box
+
+    def _test_tone(self):
+        """Plays the tone with the values currently in the dialog (not yet saved)."""
+        if not play_test(self.keep_awake_hz.value(), self.keep_awake_volume.value(), self.keep_awake_seconds.value()):
+            self.tone_test.setText(tr("settings.tone_test_failed"))
+            QTimer.singleShot(2500, lambda: self.tone_test.setText(tr("settings.tone_test")))
 
     def values(self):
         """Values for config.json."""

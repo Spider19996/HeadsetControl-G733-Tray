@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Pil metni rengi (kritik):',
     'settings.text_color_warning': 'Pil metni rengi (düşük):',
     'settings.title': 'G733 Tray - Ayarlar',
+    'settings.tone_test': 'Sesi dene',
+    'settings.tone_test_failed': 'Kulaklık bulunamadı',
     'settings.warn_at': 'Uyarı seviyesi:',
     'sidetone.high': 'Yüksek',
     'sidetone.low': 'Düşük',

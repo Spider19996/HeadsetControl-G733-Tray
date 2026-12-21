@@ -7,6 +7,8 @@ a short, practically inaudible tone is played.
 import array
 import logging
 import math
+import os
+import subprocess
 import struct
 import tempfile
 import time
@@ -49,6 +51,21 @@ def make_tone(path, freq=TONE_HZ, seconds=2.0, volume=0.2, rate=48000):
         wav.setsampwidth(2)
         wav.setframerate(rate)
         wav.writeframes(bytes(frames))
+
+
+def play_test(freq, volume_percent, seconds, hints=SINK_HINTS):
+    """Plays the tone once with the given values (settings dialog). False if no headset sink was found."""
+    try:
+        out = subprocess.run(["pactl", "list", "sinks", "short"], capture_output=True, text=True, timeout=3).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    sink = find_headset_sink(out, tuple(h.lower() for h in hints))
+    if sink is None:
+        return False
+    path = Path(tempfile.gettempdir()) / f"g733-tray-test-{os.getuid()}.wav"
+    make_tone(path, freq, seconds, volume_percent / 100)
+    subprocess.Popen(["paplay", f"--device={sink[0]}", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
 
 
 class KeepAlive(QObject):

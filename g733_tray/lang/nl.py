@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Tekstkleur van de accustand (kritiek):',
     'settings.text_color_warning': 'Tekstkleur van de accustand (laag):',
     'settings.title': 'G733 Tray - Instellingen',
+    'settings.tone_test': 'Toon testen',
+    'settings.tone_test_failed': 'Geen headset gevonden',
     'settings.warn_at': 'Waarschuwen bij:',
     'sidetone.high': 'Hoog',
     'sidetone.low': 'Laag',

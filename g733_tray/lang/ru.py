@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Цвет текста заряда (критический):',
     'settings.text_color_warning': 'Цвет текста заряда (низкий):',
     'settings.title': 'G733 Tray - Настройки',
+    'settings.tone_test': 'Проверить тон',
+    'settings.tone_test_failed': 'Гарнитура не найдена',
     'settings.warn_at': 'Предупреждать при:',
     'sidetone.high': 'Высокий',
     'sidetone.low': 'Низкий',

@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Battery text color (critical):',
     'settings.text_color_warning': 'Battery text color (low):',
     'settings.title': 'G733 Tray - Settings',
+    'settings.tone_test': 'Test tone',
+    'settings.tone_test_failed': 'No headset found',
     'settings.warn_at': 'Warn at:',
     'sidetone.high': 'High',
     'sidetone.low': 'Low',

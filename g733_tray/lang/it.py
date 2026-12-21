@@ -87,6 +87,8 @@ STRINGS = {
     'settings.text_color_critical': 'Colore del testo della batteria (critico):',
     'settings.text_color_warning': 'Colore del testo della batteria (basso):',
     'settings.title': 'G733 Tray - Impostazioni',
+    'settings.tone_test': 'Prova tono',
+    'settings.tone_test_failed': 'Cuffie non trovate',
     'settings.warn_at': 'Avvisa a:',
     'sidetone.high': 'Alto',
     'sidetone.low': 'Basso',
