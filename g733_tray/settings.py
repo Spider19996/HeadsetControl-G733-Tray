@@ -80,6 +80,12 @@ class SettingsDialog(QDialog):
         self.keep_awake_min = self._spin(config["keep_awake_min"], 1, 60, " min")
         form.addRow(tr("settings.poll_interval"), self.poll)
         form.addRow(tr("settings.keep_awake_min"), self.keep_awake_min)
+        self.keep_awake_hz = self._spin(config["keep_awake_hz"], 20, 22000, " Hz")
+        self.keep_awake_volume = self._spin(config["keep_awake_volume"], 1, 100, " %")
+        self.keep_awake_seconds = self._spin(config["keep_awake_seconds"], 1, 10, " s")
+        form.addRow(tr("settings.keep_awake_hz"), self.keep_awake_hz)
+        form.addRow(tr("settings.keep_awake_volume"), self.keep_awake_volume)
+        form.addRow(tr("settings.keep_awake_seconds"), self.keep_awake_seconds)
         form.addRow(tr("settings.relight_delay"), self.relight)
 
         # --- Device
@@ -292,6 +298,9 @@ class SettingsDialog(QDialog):
         self.poll.setValue(DEFAULTS["poll_interval_s"])
         self.relight.setValue(DEFAULTS["relight_delay_ms"])
         self.keep_awake_min.setValue(DEFAULTS["keep_awake_min"])
+        self.keep_awake_hz.setValue(DEFAULTS["keep_awake_hz"])
+        self.keep_awake_volume.setValue(DEFAULTS["keep_awake_volume"])
+        self.keep_awake_seconds.setValue(DEFAULTS["keep_awake_seconds"])
         self.language.setCurrentIndex(self.language.findData(DEFAULTS["language"]))
         self.icon_style.setCurrentIndex(self.icon_style.findData(DEFAULTS["icon_style"]))
         for key, _label_id in TEXT_COLORS:
@@ -373,6 +382,9 @@ class SettingsDialog(QDialog):
             "poll_interval_s": self.poll.value(),
             "relight_delay_ms": self.relight.value(),
             "keep_awake_min": self.keep_awake_min.value(),
+            "keep_awake_hz": self.keep_awake_hz.value(),
+            "keep_awake_volume": self.keep_awake_volume.value(),
+            "keep_awake_seconds": self.keep_awake_seconds.value(),
             "icon_style": self.icon_style.currentData(),
             "usb_vendor_id": self._current_ids()[0],  # empty/invalid -> config falls back to the default
             "usb_product_id": self._current_ids()[1],

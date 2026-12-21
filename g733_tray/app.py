@@ -81,6 +81,7 @@ class TrayApp(QObject):
 
         self.hc = Headsetcontrol(self)
         self.keepalive = KeepAlive(config["keep_awake_min"], parent=self)
+        self._apply_tone_config()
         self._apply_device_ids()
         self.tray = QSystemTrayIcon(self)
         self.notifier = Notifier(self.tray)
@@ -158,6 +159,11 @@ class TrayApp(QObject):
         self.config.set("light", on)  # in test mode the config is read-only
         if self.powered is not False:  # if the headset is off, it is set when it is switched on
             self.hc.set_light(on)
+
+    def _apply_tone_config(self):
+        cfg, ka = self.config, self.keepalive
+        ka.idle_min = cfg["keep_awake_min"]
+        ka.tone_hz, ka.tone_volume, ka.tone_seconds = cfg["keep_awake_hz"], cfg["keep_awake_volume"], cfg["keep_awake_seconds"]
 
     def _toggle_keep_awake(self, on):
         self.config.set("keep_awake", on)
@@ -255,7 +261,7 @@ class TrayApp(QObject):
                 self.poll()
         self._set_checked(self.light_action, cfg["light"])
         self._set_checked(self.keep_awake_action, cfg["keep_awake"])
-        self.keepalive.idle_min = cfg["keep_awake_min"]
+        self._apply_tone_config()
         self._update_keep_awake()
         for action in self.sidetone_group.actions():
             self._set_checked(action, action.data() == cfg["sidetone"])

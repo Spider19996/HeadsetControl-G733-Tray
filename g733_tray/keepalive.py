@@ -55,10 +55,12 @@ class KeepAlive(QObject):
     def __init__(self, idle_min=DEFAULT_IDLE_MIN, hints=SINK_HINTS, parent=None):
         super().__init__(parent)
         self.idle_min = idle_min
+        self.tone_hz, self.tone_volume, self.tone_seconds = TONE_HZ, 20, 2  # volume in percent
         self.hints = tuple(h.lower() for h in hints)
         self._busy = False
         self._last_audio = time.monotonic()
         self._tone = None
+        self._tone_made = None
         self._timer = QTimer(self)
         self._timer.setInterval(CHECK_INTERVAL_S * 1000)
         self._timer.timeout.connect(self.check)
@@ -127,7 +129,9 @@ class KeepAlive(QObject):
     def _play(self, sink):
         if self._tone is None:
             self._tone = Path(tempfile.gettempdir()) / f"g733-tray-keepalive-{id(self)}.wav"
-            make_tone(self._tone)
+        if self._tone_made != (self.tone_hz, self.tone_volume, self.tone_seconds):  # regenerate after a change
+            make_tone(self._tone, self.tone_hz, self.tone_seconds, self.tone_volume / 100)
+            self._tone_made = (self.tone_hz, self.tone_volume, self.tone_seconds)
         log.info("Headset idle, playing keep-alive tone on %s", sink)
         proc = QProcess(self)
         proc.finished.connect(proc.deleteLater)
