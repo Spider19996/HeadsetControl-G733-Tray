@@ -59,6 +59,11 @@ class SettingsDialog(QDialog):
             self.language.addItem(name, code)  # native name, so the language can be found even in a foreign one
         self.language.setCurrentIndex(max(0, self.language.findData(config["language"])))
         form.addRow(tr("settings.language"), self.language)
+        self.icon_style = QComboBox()
+        self.icon_style.addItem(tr("settings.icon_battery"), "battery")
+        self.icon_style.addItem(tr("settings.icon_headset"), "headset")
+        self.icon_style.setCurrentIndex(max(0, self.icon_style.findData(config["icon_style"])))
+        form.addRow(tr("settings.icon_style"), self.icon_style)
         self.text_colors = {}  # config key -> "#rrggbb", changed through the color dialog
         self.text_color_buttons = {}
         for key, label_id in TEXT_COLORS:
@@ -288,6 +293,7 @@ class SettingsDialog(QDialog):
         self.relight.setValue(DEFAULTS["relight_delay_ms"])
         self.keep_awake_min.setValue(DEFAULTS["keep_awake_min"])
         self.language.setCurrentIndex(self.language.findData(DEFAULTS["language"]))
+        self.icon_style.setCurrentIndex(self.icon_style.findData(DEFAULTS["icon_style"]))
         for key, _label_id in TEXT_COLORS:
             self.text_colors[key] = DEFAULTS[key]
             self._show_text_color(key)
@@ -367,6 +373,7 @@ class SettingsDialog(QDialog):
             "poll_interval_s": self.poll.value(),
             "relight_delay_ms": self.relight.value(),
             "keep_awake_min": self.keep_awake_min.value(),
+            "icon_style": self.icon_style.currentData(),
             "usb_vendor_id": self._current_ids()[0],  # empty/invalid -> config falls back to the default
             "usb_product_id": self._current_ids()[1],
         }

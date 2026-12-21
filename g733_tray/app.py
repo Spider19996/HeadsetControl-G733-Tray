@@ -19,7 +19,7 @@ from .i18n import N_, set_language, tr
 from .headsetcontrol import FAILED, MISSING, NO_DEVICE, BatteryStatus, Headsetcontrol
 from .hidwatch import HidWatcher
 from .keepalive import KeepAlive
-from .icons import battery_icon, level_band, status_color, status_dot
+from .icons import battery_icon, headset_icon, level_band, status_color, status_dot
 from .notifier import Notifier
 from .settings import SettingsDialog
 
@@ -422,7 +422,10 @@ class TrayApp(QObject):
         self.tray.setToolTip(f"{main} · {extra}" if extra else main)
         shown_on = self.powered is not False and not self.problem
         text_color = self.config[TEXT_COLOR_KEYS[level_band(self.level, warn, critical)]]
-        self.tray.setIcon(battery_icon(self.level, self.charging, shown_on, warn, critical, text_color))
+        if self.config["icon_style"] == "headset":
+            self.tray.setIcon(headset_icon(self.level, self.charging, shown_on, warn, critical))
+        else:
+            self.tray.setIcon(battery_icon(self.level, self.charging, shown_on, warn, critical, text_color))
 
 
 def format_duration(minutes):

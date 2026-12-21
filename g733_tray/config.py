@@ -18,6 +18,7 @@ DEFAULTS = {
     "language": "auto",               # "auto" (system language) or a language code, e.g. "de", "en"
     "light": True,                    # desired light state
     "sidetone": None,                 # None = do not manage, otherwise 0-128 (applied after power-on)
+    "icon_style": "battery",          # "battery" (with percentage) or "headset"
     "text_color": "#ffffff",          # color of the percentage in the tray icon ("#rrggbb")
     "text_color_warning": "#ffffff",  # same, while the level is at or below the warning threshold
     "text_color_critical": "#ffffff", # same, while the level is at or below the critical threshold
@@ -100,6 +101,7 @@ class Config:
         data["language"] = language if language in LANGUAGES or language == "auto" else DEFAULTS["language"]
         for key in ("text_color", "text_color_warning", "text_color_critical"):
             data[key] = normalize_color(data[key], DEFAULTS[key])
+        data["icon_style"] = data["icon_style"] if data["icon_style"] in ("battery", "headset") else DEFAULTS["icon_style"]
         data["light"] = bool(data["light"])
         data["keep_awake"] = bool(data["keep_awake"])
         data["keep_awake_min"] = _int_or(data["keep_awake_min"], 7, 1, 60)
