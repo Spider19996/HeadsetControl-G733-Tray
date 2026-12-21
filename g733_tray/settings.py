@@ -86,7 +86,7 @@ class SettingsDialog(QDialog):
         keep.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
         form.addRow(group)
         keep.addRow(tr("settings.keep_awake_min"), self.keep_awake_min)
-        self.keep_awake_hz = self._spin(config["keep_awake_hz"], 20, 22000, " Hz")
+        self.keep_awake_hz = self._spin(config["keep_awake_hz"], 1, 22000, " Hz")
         self.keep_awake_volume = self._spin(config["keep_awake_volume"], 1, 100, " %")
         self.keep_awake_seconds = self._spin(config["keep_awake_seconds"], 1, 10, " s")
         self.tone_test = QToolButton()  # small play button next to the frequency instead of a wide button

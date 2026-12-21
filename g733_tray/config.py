@@ -108,7 +108,7 @@ class Config:
         data["light"] = bool(data["light"])
         data["keep_awake"] = bool(data["keep_awake"])
         data["keep_awake_min"] = _int_or(data["keep_awake_min"], 7, 1, 60)
-        data["keep_awake_hz"] = _int_or(data["keep_awake_hz"], 20, 20, 22000)
+        data["keep_awake_hz"] = _int_or(data["keep_awake_hz"], 20, 1, 22000)
         data["keep_awake_volume"] = _int_or(data["keep_awake_volume"], 20, 1, 100)
         data["keep_awake_seconds"] = _int_or(data["keep_awake_seconds"], 2, 1, 10)
         data["notifications"] = bool(data["notifications"])
