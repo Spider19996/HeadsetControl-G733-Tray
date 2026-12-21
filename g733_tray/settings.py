@@ -370,7 +370,7 @@ class SettingsDialog(QDialog):
         box.setRange(low, high)
         box.setValue(value)
         box.setSuffix(suffix)
-        box.setMinimumWidth(110)  # uniform field width on all tabs
+        box.setMinimumWidth(150)  # uniform field width on all tabs
         return box
 
     def _test_tone(self):
