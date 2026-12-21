@@ -72,7 +72,9 @@ class SettingsDialog(QDialog):
         form = self._page(tabs, tr("settings.tab.advanced"))
         self.poll = self._spin(config["poll_interval_s"], 5, 3600, " s")
         self.relight = self._spin(config["relight_delay_ms"], 0, 10000, " ms")
+        self.keep_awake_min = self._spin(config["keep_awake_min"], 1, 60, " min")
         form.addRow(tr("settings.poll_interval"), self.poll)
+        form.addRow(tr("settings.keep_awake_min"), self.keep_awake_min)
         form.addRow(tr("settings.relight_delay"), self.relight)
 
         # --- Device
@@ -284,6 +286,7 @@ class SettingsDialog(QDialog):
         self.critical.setValue(DEFAULTS["critical_threshold"])
         self.poll.setValue(DEFAULTS["poll_interval_s"])
         self.relight.setValue(DEFAULTS["relight_delay_ms"])
+        self.keep_awake_min.setValue(DEFAULTS["keep_awake_min"])
         self.language.setCurrentIndex(self.language.findData(DEFAULTS["language"]))
         for key, _label_id in TEXT_COLORS:
             self.text_colors[key] = DEFAULTS[key]
@@ -363,6 +366,7 @@ class SettingsDialog(QDialog):
             "critical_threshold": min(warn, critical),
             "poll_interval_s": self.poll.value(),
             "relight_delay_ms": self.relight.value(),
+            "keep_awake_min": self.keep_awake_min.value(),
             "usb_vendor_id": self._current_ids()[0],  # empty/invalid -> config falls back to the default
             "usb_product_id": self._current_ids()[1],
         }

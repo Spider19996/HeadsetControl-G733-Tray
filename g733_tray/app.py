@@ -18,6 +18,7 @@ from .config import Config
 from .i18n import N_, set_language, tr
 from .headsetcontrol import FAILED, MISSING, NO_DEVICE, BatteryStatus, Headsetcontrol
 from .hidwatch import HidWatcher
+from .keepalive import KeepAlive
 from .icons import battery_icon, level_band, status_color, status_dot
 from .notifier import Notifier
 from .settings import SettingsDialog
@@ -79,6 +80,7 @@ class TrayApp(QObject):
         self._hid_on_at = None  # time of the last "on" from the HID watcher
 
         self.hc = Headsetcontrol(self)
+        self.keepalive = KeepAlive(config["keep_awake_min"], parent=self)
         self._apply_device_ids()
         self.tray = QSystemTrayIcon(self)
         self.notifier = Notifier(self.tray)
@@ -121,6 +123,8 @@ class TrayApp(QObject):
         menu.addSeparator()
         self.light_action = self._checkable(menu, tr("menu.light"), self.config["light"], self._toggle_light)
         self._build_sidetone_menu(menu)
+        self.keep_awake_action = self._checkable(menu, tr("menu.keep_awake"), self.config["keep_awake"],
+                                                 self._toggle_keep_awake)
         menu.addSeparator()
         menu.addAction(tr("menu.settings"), self._open_settings)
         menu.addSeparator()
@@ -154,6 +158,19 @@ class TrayApp(QObject):
         self.config.set("light", on)  # in test mode the config is read-only
         if self.powered is not False:  # if the headset is off, it is set when it is switched on
             self.hc.set_light(on)
+
+    def _toggle_keep_awake(self, on):
+        self.config.set("keep_awake", on)
+        self._update_keep_awake()
+
+    def _update_keep_awake(self):
+        """Runs only while enabled and the headset is on (and not in test mode)."""
+        if self.fake:
+            return
+        if self.config["keep_awake"] and self.powered:
+            self.keepalive.start()
+        else:
+            self.keepalive.stop()
 
     def _set_sidetone(self, value):
         self.config.set("sidetone", value)
@@ -237,6 +254,9 @@ class TrayApp(QObject):
                 self.time_to_empty_min = None
                 self.poll()
         self._set_checked(self.light_action, cfg["light"])
+        self._set_checked(self.keep_awake_action, cfg["keep_awake"])
+        self.keepalive.idle_min = cfg["keep_awake_min"]
+        self._update_keep_awake()
         for action in self.sidetone_group.actions():
             self._set_checked(action, action.data() == cfg["sidetone"])
         if self.powered is not False:
@@ -337,6 +357,7 @@ class TrayApp(QObject):
         was_on = self.powered is True
         self.powered = on
         log.info("Headset %s", "on" if on else "off")
+        self._update_keep_awake()
         if not on:
             self._relight.stop()
             self.charging = False

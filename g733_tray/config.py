@@ -21,6 +21,8 @@ DEFAULTS = {
     "text_color": "#ffffff",          # color of the percentage in the tray icon ("#rrggbb")
     "text_color_warning": "#ffffff",  # same, while the level is at or below the warning threshold
     "text_color_critical": "#ffffff", # same, while the level is at or below the critical threshold
+    "keep_awake": False,              # play a short tone when idle so the headset does not switch itself off
+    "keep_awake_min": 7,              # minutes of silence before the keep-awake tone is played
     "notifications": True,            # notifications for a low battery
     "full_charge_notification": True, # "fully charged" notification
     "warn_threshold": 20,             # percent, normal urgency
@@ -99,6 +101,8 @@ class Config:
         for key in ("text_color", "text_color_warning", "text_color_critical"):
             data[key] = normalize_color(data[key], DEFAULTS[key])
         data["light"] = bool(data["light"])
+        data["keep_awake"] = bool(data["keep_awake"])
+        data["keep_awake_min"] = _int_or(data["keep_awake_min"], 7, 1, 60)
         data["notifications"] = bool(data["notifications"])
         data["full_charge_notification"] = bool(data["full_charge_notification"])
         sidetone = data["sidetone"]
