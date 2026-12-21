@@ -1,3 +1,3 @@
 """KDE Plasma tray application for the Logitech G733 (battery level, light, notifications)."""
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
