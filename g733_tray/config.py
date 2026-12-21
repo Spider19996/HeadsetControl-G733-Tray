@@ -24,7 +24,7 @@ DEFAULTS = {
     "text_color_critical": "#ffffff", # same, while the level is at or below the critical threshold
     "keep_awake": False,              # play a short tone when idle so the headset does not switch itself off
     "keep_awake_min": 7,              # minutes of silence before the keep-awake tone is played
-    "keep_awake_hz": 19000,           # frequency of the keep-awake tone
+    "keep_awake_hz": 20,              # frequency of the keep-awake tone
     "keep_awake_volume": 20,          # volume of the keep-awake tone in percent
     "keep_awake_seconds": 2,          # length of the keep-awake tone
     "notifications": True,            # notifications for a low battery
@@ -108,7 +108,7 @@ class Config:
         data["light"] = bool(data["light"])
         data["keep_awake"] = bool(data["keep_awake"])
         data["keep_awake_min"] = _int_or(data["keep_awake_min"], 7, 1, 60)
-        data["keep_awake_hz"] = _int_or(data["keep_awake_hz"], 19000, 20, 22000)
+        data["keep_awake_hz"] = _int_or(data["keep_awake_hz"], 20, 20, 22000)
         data["keep_awake_volume"] = _int_or(data["keep_awake_volume"], 20, 1, 100)
         data["keep_awake_seconds"] = _int_or(data["keep_awake_seconds"], 2, 1, 10)
         data["notifications"] = bool(data["notifications"])

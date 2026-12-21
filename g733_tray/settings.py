@@ -3,7 +3,7 @@ from PyQt6.QtCore import QRegularExpression, Qt, QTimer, QUrl
 from PyQt6.QtGui import (QColor, QDesktopServices, QFontDatabase, QIcon, QPainter, QPixmap,
                          QRegularExpressionValidator, QTextCursor)
 from PyQt6.QtWidgets import (QApplication, QCheckBox, QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
-                             QLineEdit, QPlainTextEdit, QPushButton, QSpinBox, QTabWidget, QVBoxLayout,
+                             QGroupBox, QLineEdit, QPlainTextEdit, QPushButton, QSpinBox, QTabWidget, QToolButton, QToolTip, QVBoxLayout,
                              QWidget)
 
 from . import __version__
@@ -80,17 +80,26 @@ class SettingsDialog(QDialog):
         self.relight = self._spin(config["relight_delay_ms"], 0, 10000, " ms")
         self.keep_awake_min = self._spin(config["keep_awake_min"], 1, 60, " min")
         form.addRow(tr("settings.poll_interval"), self.poll)
-        form.addRow(tr("settings.keep_awake_min"), self.keep_awake_min)
+        form.addRow(tr("settings.relight_delay"), self.relight)
+        group = QGroupBox(tr("menu.keep_awake"))
+        keep = QFormLayout(group)
+        keep.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
+        form.addRow(group)
+        keep.addRow(tr("settings.keep_awake_min"), self.keep_awake_min)
         self.keep_awake_hz = self._spin(config["keep_awake_hz"], 20, 22000, " Hz")
         self.keep_awake_volume = self._spin(config["keep_awake_volume"], 1, 100, " %")
         self.keep_awake_seconds = self._spin(config["keep_awake_seconds"], 1, 10, " s")
-        form.addRow(tr("settings.keep_awake_hz"), self.keep_awake_hz)
-        form.addRow(tr("settings.keep_awake_volume"), self.keep_awake_volume)
-        form.addRow(tr("settings.keep_awake_seconds"), self.keep_awake_seconds)
-        self.tone_test = QPushButton(tr("settings.tone_test"))
+        self.tone_test = QToolButton()  # small play button next to the frequency instead of a wide button
+        self.tone_test.setIcon(QIcon.fromTheme("media-playback-start"))
+        self.tone_test.setToolTip(tr("settings.tone_test"))
         self.tone_test.clicked.connect(self._test_tone)
-        form.addRow(self.tone_test)
-        form.addRow(tr("settings.relight_delay"), self.relight)
+        row = QHBoxLayout()
+        row.addWidget(self.keep_awake_hz)
+        row.addWidget(self.tone_test)
+        row.addStretch()
+        keep.addRow(tr("settings.keep_awake_hz"), row)
+        keep.addRow(tr("settings.keep_awake_volume"), self.keep_awake_volume)
+        keep.addRow(tr("settings.keep_awake_seconds"), self.keep_awake_seconds)
 
         # --- Device
         self._device_page(tabs, config)
@@ -376,8 +385,8 @@ class SettingsDialog(QDialog):
     def _test_tone(self):
         """Plays the tone with the values currently in the dialog (not yet saved)."""
         if not play_test(self.keep_awake_hz.value(), self.keep_awake_volume.value(), self.keep_awake_seconds.value()):
-            self.tone_test.setText(tr("settings.tone_test_failed"))
-            QTimer.singleShot(2500, lambda: self.tone_test.setText(tr("settings.tone_test")))
+            QToolTip.showText(self.tone_test.mapToGlobal(self.tone_test.rect().bottomLeft()),
+                              tr("settings.tone_test_failed"), self.tone_test)
 
     def values(self):
         """Values for config.json."""
