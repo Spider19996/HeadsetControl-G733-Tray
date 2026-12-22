@@ -103,4 +103,9 @@ STRINGS = {
     'status.unknown': '状態を確認中 …',
     'time.hours_minutes': '{hours} 時間 {minutes:02d} 分',
     'time.minutes': '{minutes} 分',
+    'audio.missing': '{name} - 見つかりません',
+    'audio.unchanged': '変更しない',
+    'menu.audio_switch': '音声出力の切り替え',
+    'settings.audio_off': '電源オフ時:',
+    'settings.audio_on': '電源オン時:',
 }

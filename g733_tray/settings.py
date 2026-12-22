@@ -10,6 +10,7 @@ from . import __version__
 from . import logsetup
 from .about import (GITHUB_URL, LICENSE, MIN_HEADSETCONTROL, headsetcontrol_too_old, headsetcontrol_version,
                     install_kind)
+from .audio import list_sinks
 from .config import DEFAULTS
 from .devices import detect_devices
 from .keepalive import play_test
@@ -17,6 +18,7 @@ from .i18n import AUTO, LANGUAGES, N_, tr
 
 TEXT_COLORS = (("text_color", N_("settings.text_color")), ("text_color_warning", N_("settings.text_color_warning")),
                ("text_color_critical", N_("settings.text_color_critical")))  # config key, label ID
+AUDIO_SINKS = (("audio_sink_on", N_("settings.audio_on")), ("audio_sink_off", N_("settings.audio_off")))
 MANUAL = "manual"  # data value of the list entry "Enter other IDs manually"
 
 
@@ -73,6 +75,7 @@ class SettingsDialog(QDialog):
             button.clicked.connect(lambda _checked, k=key: self._choose_text_color(k))
             form.addRow(tr(label_id), button)
             self._show_text_color(key)
+        self._audio_group(form, config)
 
         # --- Advanced
         form = self._page(tabs, tr("settings.tab.advanced"))
@@ -130,6 +133,24 @@ class SettingsDialog(QDialog):
         form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
         tabs.addTab(page, title)
         return form
+
+    def _audio_group(self, form, config):
+        """Output devices for "headset on" and "headset off"."""
+        group = QGroupBox(tr("menu.audio_switch"))
+        rows = QFormLayout(group)
+        rows.setLabelAlignment(Qt.AlignmentFlag.AlignLeft)
+        form.addRow(group)
+        sinks = list_sinks()
+        self.audio_sinks = {}  # config key -> combo box
+        for key, label_id in AUDIO_SINKS:
+            box = self.audio_sinks[key] = QComboBox()
+            box.addItem(tr("audio.unchanged"), "")
+            for name, description in sinks:
+                box.addItem(description, name)
+            if box.findData(config[key]) < 0:  # keep a chosen device that is not there at the moment
+                box.addItem(tr("audio.missing").format(name=config[key]), config[key])
+            box.setCurrentIndex(box.findData(config[key]))
+            rows.addRow(tr(label_id), box)
 
     def _device_page(self, tabs, config):
         form = self._page(tabs, tr("settings.tab.device"))
@@ -319,6 +340,8 @@ class SettingsDialog(QDialog):
         for key, _label_id in TEXT_COLORS:
             self.text_colors[key] = DEFAULTS[key]
             self._show_text_color(key)
+        for box in self.audio_sinks.values():
+            box.setCurrentIndex(0)
         self._reset_device_ids()
 
     def _about_page(self, tabs):
@@ -394,6 +417,7 @@ class SettingsDialog(QDialog):
         return {
             "language": self.language.currentData(),
             **self.text_colors,
+            **{key: box.currentData() for key, box in self.audio_sinks.items()},
             "notifications": self.notifications.isChecked(),
             "full_charge_notification": self.full.isChecked(),
             "warn_threshold": max(warn, critical),

@@ -10,7 +10,7 @@ Akkustand und Licht des Logitech-G733-Headsets (USB-Dongle `046d:0ab5`) im Syste
 - **Benachrichtigungen:** bei niedrigem Akkustand (Warnung und kritisch) und bei "voll geladen".
 - **Licht und Sidetone werden gemerkt:** Das Headset vergisst sie beim Ausschalten, deshalb setzt das Programm sie ca. 1,5 s nach dem Einschalten neu.
 - **Laden:** Der Prozentwert des Headsets ist beim Laden unzuverlässig (er springt binnen Sekunden auf ~100 %). Das Icon zeigt dann einen Blitz, der Tooltip nennt den Stand vor dem Laden.
-- **Menü:** Statuszeile (farbiger Punkt, Klick fragt neu ab), Licht an/aus, Sidetone, Einstellungen, Beenden.
+- **Menü:** Statuszeile (farbiger Punkt, Klick fragt neu ab), Licht an/aus, Sidetone, Wach halten, Audio-Ausgabe umschalten, Einstellungen, Beenden.
 - **12 Sprachen**, Änderungen in den Einstellungen wirken sofort.
 
 <p>
@@ -82,6 +82,8 @@ Die meisten Optionen stehen im Einstellungsdialog. Die Datei `~/.config/g733-tra
 | `text_color_warning` | `#ffffff` | dasselbe, solange der Stand bei `warn_threshold` oder darunter liegt |
 | `text_color_critical` | `#ffffff` | dasselbe, solange der Stand bei `critical_threshold` oder darunter liegt |
 | `light` | `true` | gespeicherter Lichtzustand |
+| `audio_switch` | `false` | Standard-Audioausgabe beim Ein-/Ausschalten des Headsets wechseln (im Menü: Audio-Ausgabe umschalten) |
+| `audio_sink_on` / `audio_sink_off` | `""` | Ausgabegerät bei eingeschaltetem / ausgeschaltetem Headset (*Einstellungen → System*), leer = nicht wechseln |
 | `sidetone` | `null` | `null` = nicht verwalten, sonst 0-128 (im Menü: Aus/Niedrig/Mittel/Hoch) |
 | `notifications` | `true` | Benachrichtigungen bei niedrigem Akkustand an/aus |
 | `warn_threshold` | `20` | Warnung bei ≤ diesem Prozentwert |

@@ -5,7 +5,7 @@ from unittest import mock
 
 from PyQt6.QtGui import QColor, QIcon
 
-from g733_tray import i18n, settings
+from g733_tray import audio, i18n, settings
 from g733_tray.app import TrayApp
 from g733_tray.config import Config
 from g733_tray.headsetcontrol import BatteryStatus
@@ -112,13 +112,40 @@ class TrayLogic(unittest.TestCase):
                 self.assertEqual(icon.call_args.args[-1], expected, level)
 
 
+    def test_audio_output_follows_the_headset(self):
+        self.config.update({"audio_switch": True, "audio_sink_on": "headset", "audio_sink_off": "speakers"})
+        with mock.patch("g733_tray.app.audio.set_default_sink") as switch:
+            self.app.on_power(False)
+            self.app.on_power(True, from_hid=True)
+            self.app.on_power(True)  # no change, no second switch
+        self.assertEqual([call.args[0] for call in switch.call_args_list], ["speakers", "headset"])
+
+    def test_audio_output_stays_when_disabled_in_the_menu(self):
+        self.config.update({"audio_switch": True, "audio_sink_on": "headset", "audio_sink_off": "speakers"})
+        with mock.patch("g733_tray.app.audio.set_default_sink") as switch:
+            self.app.audio_action.setChecked(True)
+            self.app.audio_action.setChecked(False)
+            self.app.on_power(False)
+        self.assertEqual([call.args[0] for call in switch.call_args_list], ["headset"])  # only while still enabled
+        self.assertFalse(self.config["audio_switch"])
+
+
+class AudioSwitching(unittest.TestCase):
+    def test_runs_pactl(self):
+        qt.app()
+        with mock.patch.object(audio.QProcess, "start") as start:
+            audio.set_default_sink("speakers")
+        start.assert_called_once_with("pactl", ["set-default-sink", "speakers"])
+
+
 class SettingsColors(unittest.TestCase):
     def setUp(self):
         qt.app()
         i18n.set_language("en")
         self.dir = tempfile.TemporaryDirectory()
         self.config = Config(Path(self.dir.name) / "c.json", read_only=True)
-        for name, result in (("detect_devices", []), ("headsetcontrol_version", "HeadsetControl 4.2.0")):
+        for name, result in (("detect_devices", []), ("headsetcontrol_version", "HeadsetControl 4.2.0"),
+                             ("list_sinks", [("speakers", "Speakers"), ("headset", "Headset")])):
             patcher = mock.patch.object(settings, name, return_value=result)  # no calls to the real headsetcontrol
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -154,6 +181,11 @@ class SettingsColors(unittest.TestCase):
         dialog._restore_defaults()
         self.assertEqual(self.colors(dialog), ("#ffffff", "#ffffff", "#ffffff"))
         self.assertEqual(dialog.text_color_buttons["text_color"].text(), "#ffffff")
+
+    def test_missing_audio_device_is_kept(self):
+        self.config.update({"audio_sink_on": "headset", "audio_sink_off": "unplugged"})
+        values = settings.SettingsDialog(self.config, False, False).values()
+        self.assertEqual((values["audio_sink_on"], values["audio_sink_off"]), ("headset", "unplugged"))
 
 
 if __name__ == "__main__":

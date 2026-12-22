@@ -10,7 +10,7 @@ Battery level and light control for the Logitech G733 headset (USB dongle `046d:
 - **Notifications:** low battery (warning and critical) and "fully charged".
 - **Light and sidetone are remembered:** the headset forgets them when it powers off, so they are set again about 1.5 s after you switch it on.
 - **Charging:** the headset's percentage is unreliable while charging (it jumps to ~100 % within seconds). The icon shows a bolt instead and the tooltip names the level before charging.
-- **Menu:** status line (coloured dot, click to refresh), light on/off, sidetone, settings, quit.
+- **Menu:** status line (coloured dot, click to refresh), light on/off, sidetone, keep awake, switch audio output, settings, quit.
 - **12 languages**, settings changes apply immediately.
 
 <p>
@@ -82,6 +82,8 @@ Most options are in the settings dialog. The file `~/.config/g733-tray/config.js
 | `text_color_warning` | `#ffffff` | same, while the level is at or below `warn_threshold` |
 | `text_color_critical` | `#ffffff` | same, while the level is at or below `critical_threshold` |
 | `light` | `true` | saved light state |
+| `audio_switch` | `false` | change the default audio output when the headset is switched on/off (menu: Switch audio output) |
+| `audio_sink_on` / `audio_sink_off` | `""` | output device while the headset is on / off (*Settings → System*), empty = unchanged |
 | `sidetone` | `null` | `null` = do not manage, otherwise 0-128 (menu: Off/Low/Medium/High) |
 | `notifications` | `true` | low-battery notifications on/off |
 | `warn_threshold` | `20` | warning at ≤ this percentage |

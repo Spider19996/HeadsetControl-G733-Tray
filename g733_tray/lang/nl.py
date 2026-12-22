@@ -103,4 +103,9 @@ STRINGS = {
     'status.unknown': 'Status wordt bepaald …',
     'time.hours_minutes': '{hours} u {minutes:02d} min',
     'time.minutes': '{minutes} min',
+    'audio.missing': '{name} - niet gevonden',
+    'audio.unchanged': 'Niet wijzigen',
+    'menu.audio_switch': 'Audio-uitvoer wisselen',
+    'settings.audio_off': 'Bij uitschakelen:',
+    'settings.audio_on': 'Bij inschakelen:',
 }

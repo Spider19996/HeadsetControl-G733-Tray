@@ -103,4 +103,9 @@ STRINGS = {
     'status.unknown': '正在确定状态 …',
     'time.hours_minutes': '{hours} 小时 {minutes:02d} 分钟',
     'time.minutes': '{minutes} 分钟',
+    'audio.missing': '{name} - 未找到',
+    'audio.unchanged': '不更改',
+    'menu.audio_switch': '切换音频输出',
+    'settings.audio_off': '关机时：',
+    'settings.audio_on': '开机时：',
 }

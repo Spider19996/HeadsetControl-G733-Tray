@@ -27,6 +27,9 @@ DEFAULTS = {
     "keep_awake_hz": 17500,           # frequency of the keep-awake tone
     "keep_awake_volume": 20,          # volume of the keep-awake tone in percent
     "keep_awake_seconds": 2,          # length of the keep-awake tone
+    "audio_switch": False,            # change the default audio output when the headset is switched on/off
+    "audio_sink_on": "",              # sink name used while the headset is on ("" = leave unchanged)
+    "audio_sink_off": "",             # sink name used while the headset is off ("" = leave unchanged)
     "notifications": True,            # notifications for a low battery
     "full_charge_notification": True, # "fully charged" notification
     "warn_threshold": 20,             # percent, normal urgency
@@ -111,6 +114,9 @@ class Config:
         data["keep_awake_hz"] = _int_or(data["keep_awake_hz"], 17500, 1, 22000)
         data["keep_awake_volume"] = _int_or(data["keep_awake_volume"], 20, 1, 100)
         data["keep_awake_seconds"] = _int_or(data["keep_awake_seconds"], 2, 1, 10)
+        data["audio_switch"] = bool(data["audio_switch"])
+        for key in ("audio_sink_on", "audio_sink_off"):
+            data[key] = data[key].strip() if isinstance(data[key], str) else ""
         data["notifications"] = bool(data["notifications"])
         data["full_charge_notification"] = bool(data["full_charge_notification"])
         sidetone = data["sidetone"]

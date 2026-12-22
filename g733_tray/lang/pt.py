@@ -103,4 +103,9 @@ STRINGS = {
     'status.unknown': 'Determinando o estado …',
     'time.hours_minutes': '{hours} h {minutes:02d} min',
     'time.minutes': '{minutes} min',
+    'audio.missing': '{name} - não encontrado',
+    'audio.unchanged': 'Não alterar',
+    'menu.audio_switch': 'Alternar saída de áudio',
+    'settings.audio_off': 'Ao desligar:',
+    'settings.audio_on': 'Ao ligar:',
 }

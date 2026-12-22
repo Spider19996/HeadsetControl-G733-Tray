@@ -11,7 +11,7 @@ from PyQt6.QtCore import PYQT_VERSION_STR, QT_VERSION_STR, QFileSystemWatcher, Q
 from PyQt6.QtGui import QAction, QActionGroup, QIcon
 from PyQt6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
-from . import __version__, autostart, battery, logsetup
+from . import __version__, audio, autostart, battery, logsetup
 from .about import MIN_HEADSETCONTROL, headsetcontrol_too_old, install_kind
 from .alerts import CRITICAL, WARNING, FullChargeDetector, LowBatteryAlerts
 from .config import Config
@@ -128,6 +128,9 @@ class TrayApp(QObject):
         self.keep_awake_action = self._checkable(menu, tr("menu.keep_awake"), self.config["keep_awake"],
                                                  self._toggle_keep_awake)
         self.keep_awake_action.setIcon(self._icon("media-playback-start", "preferences-system-power-management"))
+        self.audio_action = self._checkable(menu, tr("menu.audio_switch"), self.config["audio_switch"],
+                                            self._toggle_audio_switch)
+        self.audio_action.setIcon(self._icon("audio-speakers", "audio-card", "audio-volume-high"))
         menu.addSeparator()
         menu.addAction(self._icon("configure", "preferences-system"), tr("menu.settings"), self._open_settings)
         menu.addSeparator()
@@ -187,6 +190,20 @@ class TrayApp(QObject):
             self.keepalive.start()
         else:
             self.keepalive.stop()
+
+    def _toggle_audio_switch(self, on):
+        self.config.set("audio_switch", on)
+        self._switch_audio()
+        if on and not (self.config["audio_sink_on"] or self.config["audio_sink_off"]):
+            QTimer.singleShot(0, self._open_settings)  # nothing chosen yet: without devices nothing happens
+
+    def _switch_audio(self):
+        """Sets the output that belongs to the current headset state (not while it is unknown or in test mode)."""
+        if self.fake or self.powered is None or not self.config["audio_switch"]:
+            return
+        sink = self.config["audio_sink_on" if self.powered else "audio_sink_off"]
+        if sink:
+            audio.set_default_sink(sink, self)
 
     def _set_sidetone(self, value):
         self.config.set("sidetone", value)
@@ -271,6 +288,9 @@ class TrayApp(QObject):
                 self.poll()
         self._set_checked(self.light_action, cfg["light"])
         self._set_checked(self.keep_awake_action, cfg["keep_awake"])
+        self._set_checked(self.audio_action, cfg["audio_switch"])
+        if any(cfg[k] != old[k] for k in ("audio_switch", "audio_sink_on", "audio_sink_off")):
+            self._switch_audio()
         self._apply_tone_config()
         self._update_keep_awake()
         for action in self.sidetone_group.actions():
@@ -374,6 +394,7 @@ class TrayApp(QObject):
         self.powered = on
         log.info("Headset %s", "on" if on else "off")
         self._update_keep_awake()
+        self._switch_audio()
         if not on:
             self._relight.stop()
             self.charging = False

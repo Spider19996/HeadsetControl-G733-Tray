@@ -103,4 +103,9 @@ STRINGS = {
     'status.unknown': 'Durum belirleniyor …',
     'time.hours_minutes': '{hours} sa {minutes:02d} dk',
     'time.minutes': '{minutes} dk',
+    'audio.missing': '{name} - bulunamadı',
+    'audio.unchanged': 'Değiştirme',
+    'menu.audio_switch': 'Ses çıkışını değiştir',
+    'settings.audio_off': 'Kapatıldığında:',
+    'settings.audio_on': 'Açıldığında:',
 }
